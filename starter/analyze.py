@@ -1,4 +1,6 @@
 from dataclasses import dataclass
+import json
+from collections import defaultdict
 
 
 class SplitError(ValueError):
@@ -23,7 +25,16 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = []
+    with open(path, encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if not isinstance(row, dict) or row.get("split") != "dev":
+                raise SplitError("Trace khong phai dev")
+            rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +49,28 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size phai duong")
+    groups = defaultdict(list)
+    for row in rows:
+        if row.get("split") != "dev":
+            raise SplitError("Trace khong phai dev")
+        if not row.get("passed", False):
+            tags = row.get("failed_tags") or ["unknown"]
+            groups[f"{row.get('family')}:{tags[0]}"].append(row)
+
+    clusters = []
+    for key, members in groups.items():
+        task_ids = list(dict.fromkeys(row["task_id"] for row in members))
+        evidence = []
+        for row in members:
+            for event in row.get("events", []):
+                if event.get("type") == "test_result":
+                    evidence.append({"task_id": row["task_id"], "split": "dev", "event": event})
+                    if len(evidence) >= 2:
+                        break
+            if len(evidence) >= 2:
+                break
+        if len(task_ids) >= min_size and len(evidence) >= 2:
+            clusters.append(Cluster(key, task_ids, evidence))
+    return clusters

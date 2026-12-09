@@ -1,0 +1,121 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "5df19192cdb9afc5c844573d8cc151685f430ce08e83a5c50aba694d716597b0",
+  "decision": "REJECT",
+  "exit_code": 1,
+  "lock_hash": "f040362a019447e819e92b652447d3743b07c5bb2d5676e8345469df13c00806",
+  "prereg_hash": "d80db6de3d067c60c087d041383ec2c0a1c61157d3338743696823eddefb3769",
+  "reasons": [
+    "So bai bi lam hong 5 vuot nguong 2"
+  ],
+  "stats": {
+    "b": 10,
+    "base_tokens_per_task": 466.55,
+    "c": 5,
+    "c_protected": 0,
+    "cand_tokens_per_task": 489.975,
+    "ci_pp": [
+      -2.5,
+      27.5
+    ],
+    "critical": 0,
+    "delta_pp": 12.5,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-09ac7d7dec"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-0cb759c88b"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-3877a78313"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": true,
+        "task_id": "val-chunk-89d0ae5397"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-aca6163b3d"
+      },
+      {
+        "direction": "c",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-70676c0963"
+      },
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-ab1d9cd77f"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "b",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-2f5a39369a"
+      },
+      {
+        "direction": "c",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-cc75e65985"
+      },
+      {
+        "direction": "c",
+        "family": "parse_ts",
+        "protected": false,
+        "task_id": "val-parse-ts-10e8fa469a"
+      },
+      {
+        "direction": "b",
+        "family": "parse_ts",
+        "protected": false,
+        "task_id": "val-parse-ts-8ddd7cdd5c"
+      },
+      {
+        "direction": "c",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-07efdb38e6"
+      },
+      {
+        "direction": "c",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-8efec29567"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-a9c0827bec"
+      }
+    ],
+    "n": 40,
+    "n00": 10,
+    "n11": 15,
+    "p_value": 0.3017578125,
+    "token_increase_pct": 5.020898081663273
+  }
+}
